@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tasks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">Tasks</div>
+
+    <div class="sidebar-stats">
+      <div class="s-stat">
+        <span class="s-num" id="stat-total">0</span>
+        <span class="s-lbl">Total</span>
+      </div>
+      <div class="s-stat">
+        <span class="s-num" id="stat-pending">0</span>
+        <span class="s-lbl">Pending</span>
+      </div>
+      <div class="s-stat">
+        <span class="s-num" id="stat-done">0</span>
+        <span class="s-lbl">Done</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="setFilter('all', this)">All tasks</button>
+      <button class="nav-item" onclick="setFilter('pending', this)">Pending</button>
+      <button class="nav-item" onclick="setFilter('completed', this)">Completed</button>
+      <button class="nav-item" onclick="setFilter('high', this)">High priority</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      Saved locally · no account needed
+    </div>
+
+  </aside>
+
+  <div class="main">
+
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-heading" id="page-heading">All tasks</h1>
+        <span class="task-count" id="task-count"></span>
+      </div>
+      <button class="btn-add" onclick="openModal()">Add task</button>
+    </div>
+
+    <div class="task-list" id="task-list">
+    </div>
+
+  </div>
+
+  <div class="overlay" id="overlay" onclick="overlayClick(event)">
+    <div class="modal">
+
+      <div class="modal-top">
+        <span class="modal-heading">New task</span>
+        <button class="modal-x" onclick="closeModal()">&#x2715;</button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="field">
+          <label>Title <span class="req">*</span></label>
+          <input type="text" id="f-title" placeholder="What needs to be done?" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label>Note <span class="opt">(optional)</span></label>
+          <textarea id="f-note" rows="2" placeholder="Extra details..."></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Priority</label>
+            <select id="f-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Due date <span class="opt">(optional)</span></label>
+            <input type="date" id="f-due" />
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" onclick="saveTask()">Save task</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
